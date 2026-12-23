@@ -17,7 +17,7 @@ all_text_files() {
         \( -name '*.md' -o -name '*.lua' -o -name '*.sh' \
         -o -name '*.toml' -o -name '*.kdl' -o -name '*.css' \
         -o -name '*.conf' -o -name '*.rasi' -o -name '*.json' \
-        -o -name '*.yml' -o -name '*.yaml' \) \
+        -o -name '*.yml' -o -name '*.yaml' -o -name 'config' \) \
         -not -path './.git/*'
 }
 
@@ -72,16 +72,15 @@ WORDS=(
     "game-changer" "game-changing" "groundbreaking"
     "as of writing"
 )
-RX=$(printf '\\b%s\\b\\|' "${WORDS[@]}")
-RX=${RX%\\|}
+RX="\\b($(IFS='|'; echo "${WORDS[*]}"))\\b"
 
 while IFS= read -r f; do
     [[ -z $f ]] && continue
     # Only lines that are comments (for code) or any line (for md).
     if [[ $f == *.md ]]; then
-        scope=$(grep -niE "($RX)" "$f" || true)
+        scope=$(grep -niE "$RX" "$f" || true)
     else
-        scope=$(grep -niE "^\s*(--|#).*($RX)" "$f" || true)
+        scope=$(grep -niE "^\s*(--|#).*$RX" "$f" || true)
     fi
     [[ -z $scope ]] && continue
     while IFS=: read -r line content; do
