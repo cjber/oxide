@@ -9,19 +9,19 @@ indicator-radius=120
 indicator-thickness=8
 indicator-idle-visible
 
-# Background — solid Oxide $mantle (no image, fast)
-color=121212
+# Solid Oxide background (no image, fast)
+color=121113
 
-# Indicator (ring) colors — match niri active/inactive
-inside-color=121212cc
+# Indicator (ring) colors, matching niri active/inactive
+inside-color=121113cc
 inside-clear-color=5f8787cc
 inside-ver-color=e78a53cc
-inside-wrong-color=9b0000cc
+inside-wrong-color=c75a5acc
 
 ring-color=222222
 ring-clear-color=5f8787
 ring-ver-color=e78a53
-ring-wrong-color=9b0000
+ring-wrong-color=c75a5a
 
 key-hl-color=5f8787
 bs-hl-color=e78a53

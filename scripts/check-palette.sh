@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Every hex literal referenced under ports/ must be present in palette/oxide.json.
+# Every hex colour under ports/ (#rrggbb, color=rrggbb or rgb(rrggbb), with
+# optional alpha) must be present in palette/oxide.json.
 # Catches drift between the canonical palette and the port files.
 # Pass --strict to exit non-zero on drift (default: warn-only).
 set -euo pipefail
@@ -22,14 +23,17 @@ is_allowed() {
     return 1
 }
 
+HEX='(#|color=|rgba?\()[0-9a-fA-F]{6}([0-9a-fA-F]{2})?\b'
 declare -A seen=()
 drift_count=0
 while IFS= read -r line; do
     file=${line%%:*}
     rest=${line#*:}
     rest=${rest#*:}
-    for match in $(grep -oE '#[0-9a-fA-F]{6,8}' <<< "$rest"); do
-        hex=${match#'#'}
+    for match in $(grep -oE "$HEX" <<< "$rest"); do
+        hex=${match##*[#=(]}
+        # Alpha 00 paints nothing, whatever the colour channels say.
+        [[ ${#hex} -eq 8 && $hex == *00 ]] && continue
         hex=$(echo "${hex:0:6}" | tr '[:upper:]' '[:lower:]')
         if ! is_allowed "$hex"; then
             key="$file:#$hex"
@@ -40,7 +44,7 @@ while IFS= read -r line; do
             fi
         fi
     done
-done < <(grep -rHnoE '#[0-9a-fA-F]{6,8}' ports/ 2>/dev/null || true)
+done < <(grep -rHnE "$HEX" ports/ 2>/dev/null || true)
 
 if [[ $drift_count -eq 0 ]]; then
     echo "palette OK: every hex literal in ports/ is in $PALETTE"
