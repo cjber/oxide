@@ -27,7 +27,6 @@ local p = {
   diff_change = "#2a2a1a",
   diff_delete = "#2a1a1a",
   diff_text = "#3a3a1a",
-  none = "NONE",
 }
 
 local hl = function(group, opts)
