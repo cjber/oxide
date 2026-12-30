@@ -4,11 +4,8 @@
     /* Dark theme colors */
     bg-col:  #121113;
     bg-col-light: #222222;
-    border-col: #222222;
-    selected-col: #121113;
     primary: #e78a53;
     fg-col: #c1c1c1;
-    fg-col2: #e78a53;
     grey: #999999;
     
     width: 600;
@@ -45,11 +42,6 @@ prompt {
     text-color: @bg-col;
     border-radius: 3px;
     margin: 20px 0px 0px 20px;
-}
-
-textbox-prompt-colon {
-    expand: false;
-    str: ":";
 }
 
 entry {
